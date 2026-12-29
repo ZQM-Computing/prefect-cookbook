@@ -111,7 +111,7 @@ Treat flow code, deployment parameters, environment variables, and source data a
 - **Ingestion alternatives:** [NiFi cookbook](https://github.com/ZQM-Computing/nifi-cookbook) documents visual dataflow patterns; it is a separate toolchain.
 - **Documentation relationship:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) indexes the series.
 
-## More from this series
+### More from this series
 
 - [dlt-cookbook](https://github.com/ZQM-Computing/dlt-cookbook) — ELT pipelines from Python into Postgres and DuckDB
 - [nifi-cookbook](https://github.com/ZQM-Computing/nifi-cookbook) — Visual dataflow and ingestion pipelines

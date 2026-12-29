@@ -47,7 +47,7 @@ python examples/04-dlt-flow/dlt_flow.py
 
 Expected result: the flow replaces the local synthetic table, then verifies 20 rows and 20 distinct IDs; the repeat-run test checks that the count does not double. The passing exact-head CI evidence recorded Python 3.11.17, Prefect 3.9.0, dlt 1.31.0, and DuckDB 2.0.0. This is a local DuckDB contract only; it does not validate Prefect server/worker deployment, Postgres, or production scheduling. The script writes a local database artifact; remove that artifact after confirming it is not needed. Patterns 01–03 remain design-only.
 
-## Patterns
+## Examples / Patterns
 
 | # | Example | Status | What it demonstrates |
 |---|---------|--------|----------------------|
@@ -69,6 +69,12 @@ prefect-cookbook/
 └── LICENSE
 ```
 
+## Roadmap
+
+- Add bounded runtime contracts for patterns 01–03 only after their prerequisites and expected behavior are explicit.
+- Extend pattern 04 beyond local DuckDB only when a disposable Prefect server/worker or external destination can be tested safely.
+- Keep production fleet deployment and scheduled-flow claims separate from local CI evidence.
+
 ## Validation
 
 Run the bounded local runtime contract from the repository root:
@@ -81,22 +87,6 @@ python -m pytest -q
 The test uses synthetic rows and a temporary local DuckDB file. The verified CI combination is Python `3.11.17`, Prefect `3.9.0`, dlt `1.31.0`, and DuckDB `2.0.0`, pinned in `requirements-test.txt`. A passing run validates this local example on that runner only; it does not validate a Prefect server, worker deployment, Postgres destination, production fleet, or scheduled production flow.
 
 The `dlt-example.yml` workflow installs pinned test dependencies on the self-hosted Linux runner, records exact runtime versions, and runs pytest against the synthetic Prefect + dlt + DuckDB flow. The assertions verify destination row count, distinct IDs, expected ID range, and repeat-run replace behavior. They do not validate worker deployment, a Prefect server, Postgres destinations, remote storage, schedule persistence, or production fleet execution. Patterns 01–03 remain design-only.
-
-## Roadmap
-
-- Add bounded runtime contracts for patterns 01–03 only after their prerequisites and expected behavior are explicit.
-- Extend pattern 04 beyond local DuckDB only when a disposable Prefect server/worker or external destination can be tested safely.
-- Keep production fleet deployment and scheduled-flow claims separate from local CI evidence.
-
-## Contributing
-
-A contributing guide lands with the first pattern pass. Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
-
-## More from this series
-
-- [dlt-cookbook](https://github.com/ZQM-Computing/dlt-cookbook) — ELT pipelines from Python into Postgres and DuckDB
-- [nifi-cookbook](https://github.com/ZQM-Computing/nifi-cookbook) — Visual dataflow and ingestion pipelines
-- [dbt-cookbook](https://github.com/ZQM-Computing/dbt-cookbook) — SQL transformations and tests on warehouse tables
 
 ## Coordinate reference systems and spatial semantics
 
@@ -121,9 +111,19 @@ Treat flow code, deployment parameters, environment variables, and source data a
 - **Ingestion alternatives:** [NiFi cookbook](https://github.com/ZQM-Computing/nifi-cookbook) documents visual dataflow patterns; it is a separate toolchain.
 - **Documentation relationship:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) indexes the series.
 
+## More from this series
+
+- [dlt-cookbook](https://github.com/ZQM-Computing/dlt-cookbook) — ELT pipelines from Python into Postgres and DuckDB
+- [nifi-cookbook](https://github.com/ZQM-Computing/nifi-cookbook) — Visual dataflow and ingestion pipelines
+- [dbt-cookbook](https://github.com/ZQM-Computing/dbt-cookbook) — SQL transformations and tests on warehouse tables
+
 ## Maintenance
 
 Maintained independently by ZQM Computing. The verified pattern-04 test stack is Python 3.11.17, Prefect 3.9.0, dlt 1.31.0, and DuckDB 2.0.0. Dependencies are pinned in `requirements-test.txt`; rerun the exact runtime contract before changing pins. Fleet Prefect server/worker and Postgres behavior remain outside the verified scope.
+
+## Contributing
+
+A contributing guide lands with the first pattern pass. Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
 
 ## License
 

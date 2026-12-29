@@ -131,7 +131,7 @@ Maintained independently by ZQM Computing. The verified pattern-04 test stack is
 
 MIT — see [LICENSE](LICENSE). Third-party software and datasets retain their own terms.
 
-## Validation
+## Additional validation notes
 
 The `dlt-example.yml` workflow installs pinned test dependencies on the self-hosted Linux runner, records exact runtime versions, and runs pytest against the synthetic Prefect + dlt + DuckDB flow. The assertions verify destination row count, distinct IDs, expected ID range, and repeat-run replace behavior. They do not validate worker deployment, a Prefect server, Postgres destinations, remote storage, schedule persistence, or production fleet execution. Patterns 01–03 remain design-only.
 

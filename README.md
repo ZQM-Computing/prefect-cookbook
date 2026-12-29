@@ -80,6 +80,8 @@ python -m pytest -q
 
 The test uses synthetic rows and a temporary local DuckDB file. The verified CI combination is Python `3.11.17`, Prefect `3.9.0`, dlt `1.31.0`, and DuckDB `2.0.0`, pinned in `requirements-test.txt`. A passing run validates this local example on that runner only; it does not validate a Prefect server, worker deployment, Postgres destination, production fleet, or scheduled production flow.
 
+The `dlt-example.yml` workflow installs pinned test dependencies on the self-hosted Linux runner, records exact runtime versions, and runs pytest against the synthetic Prefect + dlt + DuckDB flow. The assertions verify destination row count, distinct IDs, expected ID range, and repeat-run replace behavior. They do not validate worker deployment, a Prefect server, Postgres destinations, remote storage, schedule persistence, or production fleet execution. Patterns 01–03 remain design-only.
+
 ## Roadmap
 
 - Add bounded runtime contracts for patterns 01–03 only after their prerequisites and expected behavior are explicit.
@@ -95,10 +97,6 @@ A contributing guide lands with the first pattern pass. Report security issues t
 - [dlt-cookbook](https://github.com/ZQM-Computing/dlt-cookbook) — ELT pipelines from Python into Postgres and DuckDB
 - [nifi-cookbook](https://github.com/ZQM-Computing/nifi-cookbook) — Visual dataflow and ingestion pipelines
 - [dbt-cookbook](https://github.com/ZQM-Computing/dbt-cookbook) — SQL transformations and tests on warehouse tables
-
-## Additional validation notes
-
-The `dlt-example.yml` workflow installs pinned test dependencies on the self-hosted Linux runner, records exact runtime versions, and runs pytest against the synthetic Prefect + dlt + DuckDB flow. The assertions verify destination row count, distinct IDs, expected ID range, and repeat-run replace behavior. They do not validate worker deployment, a Prefect server, Postgres destinations, remote storage, schedule persistence, or production fleet execution. Patterns 01–03 remain design-only.
 
 ## Coordinate reference systems and spatial semantics
 

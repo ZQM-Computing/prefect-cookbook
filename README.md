@@ -68,9 +68,9 @@ The test uses synthetic rows and a temporary local DuckDB file. The verified CI 
 
 ## Roadmap
 
-- First pattern pass: the first two table rows
-- Second pass: the remaining rows, from fleet-verified setups
-- Extend runtime tests to the other patterns only when their prerequisites and expected behavior are explicit
+- Add bounded runtime contracts for patterns 01–03 only after their prerequisites and expected behavior are explicit.
+- Extend pattern 04 beyond local DuckDB only when a disposable Prefect server/worker or external destination can be tested safely.
+- Keep production fleet deployment and scheduled-flow claims separate from local CI evidence.
 
 ## Contributing
 

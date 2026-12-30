@@ -29,6 +29,10 @@ A **Prefect cookbook** for workflow orchestration, schedules, and deployments. P
 
 Data engineers who orchestrate geospatial pipelines with retries and schedules.
 
+## Installation
+
+See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
+
 ## Prerequisites
 
 - Prefect 3.9.0

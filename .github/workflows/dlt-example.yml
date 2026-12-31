@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   test:
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
     name: Runtime-test synthetic dlt flow
     runs-on: [self-hosted, Linux, X64, zqm-linux]
     timeout-minutes: 15

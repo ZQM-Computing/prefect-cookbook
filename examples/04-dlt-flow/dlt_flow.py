@@ -25,7 +25,10 @@ def run_pipeline() -> int:
     """Load the fixture with replace semantics and verify the destination count."""
     pipeline = dlt.pipeline(
         pipeline_name="synthetic_demo",
-        destination="duckdb",
+        # Explicit destination path: dlt 1.31 no longer materializes the
+        # default "<pipeline_name>.duckdb" in the current working directory
+        # (CI: flow returned 20 twice but no file at ./synthetic_demo.duckdb).
+        destination=dlt.destinations.duckdb("synthetic_demo.duckdb"),
         dataset_name="demo",
     )
     # A failed load must raise rather than produce a successful-looking count.
